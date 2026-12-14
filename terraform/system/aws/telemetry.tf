@@ -156,6 +156,7 @@ locals {
     schedule_rack_scale_up                    = var.schedule_rack_scale_up
     seccomp_default_enabled                   = var.seccomp_default_enabled
     settings                                  = var.settings
+    single_nat_gateway                        = var.single_nat_gateway
     ssl_ciphers                               = var.ssl_ciphers
     ssl_protocols                             = var.ssl_protocols
     syslog                                    = var.syslog
@@ -327,6 +328,7 @@ locals {
     schedule_rack_scale_up                    = ""
     seccomp_default_enabled                   = "false"
     settings                                  = ""
+    single_nat_gateway                        = "false"
     ssl_ciphers                               = ""
     ssl_protocols                             = ""
     syslog                                    = ""

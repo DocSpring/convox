@@ -143,8 +143,13 @@ resource "aws_subnet" "private" {
   }
 }
 
+locals {
+  # One NAT gateway per zone, or one in the first zone that every private route table uses.
+  nat_gateway_count = var.single_nat_gateway ? 1 : local.network_resource_count
+}
+
 resource "aws_eip" "nat" {
-  count = !local.is_custom_subnets_provided ? (var.private ? local.network_resource_count : 0) : 0
+  count = !local.is_custom_subnets_provided ? (var.private ? local.nat_gateway_count : 0) : 0
 
   domain = "vpc"
 
@@ -154,7 +159,7 @@ resource "aws_eip" "nat" {
 }
 
 resource "aws_nat_gateway" "private" {
-  count = !local.is_custom_subnets_provided ? (var.private ? local.network_resource_count : 0) : 0
+  count = !local.is_custom_subnets_provided ? (var.private ? local.nat_gateway_count : 0) : 0
 
   allocation_id = aws_eip.nat[count.index].id
   subnet_id     = aws_subnet.public[count.index].id
@@ -198,7 +203,7 @@ resource "aws_route" "private-default" {
   count = !local.is_custom_subnets_provided ? (var.private ? local.network_resource_count : 0) : 0
 
   destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id         = aws_nat_gateway.private[count.index].id
+  nat_gateway_id         = aws_nat_gateway.private[var.single_nat_gateway ? 0 : count.index].id
   route_table_id         = aws_route_table.private[count.index].id
 
   timeouts {
