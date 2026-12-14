@@ -216,6 +216,7 @@ module "cluster" {
   gpu_observability_chart_version         = var.gpu_observability_chart_version
   dcgm_scrape_interval                    = var.dcgm_scrape_interval
   private                                 = var.private
+  single_nat_gateway                      = var.single_nat_gateway
   private_subnets_ids                     = compact(split(",", var.private_subnets_ids))
   public_subnets_ids                      = compact(split(",", var.public_subnets_ids))
   pod_identity_agent_enable               = var.pod_identity_agent_enable

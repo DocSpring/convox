@@ -432,6 +432,12 @@ variable "private" {
   default = true
 }
 
+variable "single_nat_gateway" {
+  description = "Route every private subnet through one NAT gateway (in the first availability zone) instead of one per zone. Cheaper; if that zone fails, the nodes lose outbound access."
+  type        = bool
+  default     = false
+}
+
 variable "private_eks_host" {
   default = ""
 }
